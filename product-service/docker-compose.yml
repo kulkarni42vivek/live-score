@@ -1,0 +1,13 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "50431:50431"
+    networks:
+      - postgres-project_app-network
+
+networks:
+  postgres-project_app-network:
+    external: true
