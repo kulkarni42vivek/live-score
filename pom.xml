@@ -22,7 +22,7 @@
 
     <modules>
         <module>auth-service</module>
-        <module>product-service</module>
+        <module>match-service</module>
         <module>order-service</module>
        	<module>service-discovery-service</module>
 		<module>api-gateway-service</module>
