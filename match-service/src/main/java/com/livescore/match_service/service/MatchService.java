@@ -36,7 +36,7 @@ public class MatchService {
 		return this.repo.save(match);
 	}
 
-	public Match getMatchById(String matchId) {
+	public Match getMatchById(Integer matchId) {
 		return this.repo.findById(matchId).orElseThrow(() -> new RuntimeException("Match not found: " + matchId));
 	}
 
@@ -45,7 +45,7 @@ public class MatchService {
 	}
 
 	@Transactional
-	public Match updateMatchStatus(String matchId, MatchStatus matchStatus) {
+	public Match updateMatchStatus(Integer matchId, MatchStatus matchStatus) {
 		Match match = getMatchById(matchId);
 		match.setMatchStatus(matchStatus);
 		return this.repo.save(match);

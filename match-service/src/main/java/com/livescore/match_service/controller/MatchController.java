@@ -32,7 +32,7 @@ public class MatchController {
 
 	
 	@GetMapping("getMatchById/{matchId}")
-	public ResponseEntity<Match> getMatchById(@PathVariable String matchId) {
+	public ResponseEntity<Match> getMatchById(@PathVariable Integer matchId) {
 
 		return ResponseEntity.ok(matchService.getMatchById(matchId));
 	}
@@ -45,7 +45,7 @@ public class MatchController {
 	}
 
 	@PutMapping("/{matchId}/status")
-	public ResponseEntity<Match> updateMatchStatus(@PathVariable String matchId,
+	public ResponseEntity<Match> updateMatchStatus(@PathVariable Integer matchId,
 			@RequestBody MatchDTO request) {
 		return ResponseEntity.ok(matchService.updateMatchStatus(matchId, request.getMatchStatus()));
 	}

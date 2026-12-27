@@ -38,7 +38,7 @@ public class Players {
 		generator = "players_seq"
 	)
 	@Column(nullable = false, updatable = false)
-	private int playerid ;
+	private Integer playerid ;
 	
 	@Column(nullable = false , length =200 , updatable = true , unique = true )
 	private String playerName;
