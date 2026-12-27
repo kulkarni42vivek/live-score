@@ -1,8 +1,11 @@
 package com.livescore.match_service.model;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.annotations.UuidGenerator;
 
 import jakarta.persistence.CascadeType;
@@ -37,4 +40,10 @@ public class Team {
 	
 	@OneToMany(mappedBy = "team", cascade = CascadeType.ALL)
 	private List<Players> players = new ArrayList<>();
+	
+	@CreationTimestamp
+	private LocalDateTime createdOn;
+	
+	@UpdateTimestamp
+	private LocalDateTime updatedOn;
 }

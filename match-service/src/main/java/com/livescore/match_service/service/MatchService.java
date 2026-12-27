@@ -7,7 +7,10 @@ import org.springframework.stereotype.Service;
 import com.livescore.match_service.dtos.MatchDTO;
 import com.livescore.match_service.exception.MatchCustomException;
 import com.livescore.match_service.model.Match;
+import com.livescore.match_service.model.MatchStatus;
 import com.livescore.match_service.repo.MatchRepo;
+
+import jakarta.transaction.Transactional;
 
 @Service
 public class MatchService {
@@ -18,6 +21,7 @@ public class MatchService {
 		this.repo = repo;
 	}
 
+	@Transactional
 	public Match createMatch(MatchDTO request) {
 
 		if (this.repo.existsByMatchDateAndTeamOneAndTeamTwo(request.getMatchDate(), request.getTeamOne(),
@@ -26,9 +30,9 @@ public class MatchService {
 		}
 
 		Match match = Match.builder().matchDescription(request.getMatchDescription()).teamOne(request.getTeamOne())
-				.teamTwo(request.getTeamTwo()).overs(request.getOvers()).matchStatus("UPCOMING")
+				.teamTwo(request.getTeamTwo()).overs(request.getOvers()).matchStatus(MatchStatus.UPCOMING)
 				.matchDate(request.getMatchDate()).build();
-
+		
 		return this.repo.save(match);
 	}
 
@@ -40,7 +44,8 @@ public class MatchService {
 		return this.repo.findByMatchStatus("LIVE");
 	}
 
-	public Match updateMatchStatus(String matchId, String matchStatus) {
+	@Transactional
+	public Match updateMatchStatus(String matchId, MatchStatus matchStatus) {
 		Match match = getMatchById(matchId);
 		match.setMatchStatus(matchStatus);
 		return this.repo.save(match);

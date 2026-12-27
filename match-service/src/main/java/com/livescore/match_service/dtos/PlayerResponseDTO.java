@@ -1,7 +1,7 @@
 package com.livescore.match_service.dtos;
 
 public record PlayerResponseDTO(
-        String playerid,
+        int playerid,
         String playerName
 ) {
 }

@@ -18,7 +18,7 @@ import lombok.Setter;
 @Setter
 @Builder
 public class PlayersDTO {
-	private String playerid ;
+	private Integer playerid ;
 	private String playerName;
 	private String Team;
 	

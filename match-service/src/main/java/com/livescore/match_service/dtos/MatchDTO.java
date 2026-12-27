@@ -2,6 +2,8 @@ package com.livescore.match_service.dtos;
 
 import java.time.LocalDateTime;
 
+import com.livescore.match_service.model.MatchStatus;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -23,7 +25,7 @@ public class MatchDTO {
 	private String teamOne;
 	private String teamTwo ;
 	private int overs;
-	private String matchStatus;
+	private MatchStatus matchStatus;
 	private String matchWinner;
 	private String matchWinningReason;
 	private LocalDateTime matchDate;

@@ -1,12 +1,20 @@
 package com.livescore.match_service.model;
 
+import java.time.LocalDateTime;
+
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.annotations.UuidGenerator;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -25,14 +33,27 @@ import lombok.Setter;
 @Builder
 public class Players {
 	@Id
-	@UuidGenerator
+	@GeneratedValue(
+		strategy = GenerationType.SEQUENCE , 
+		generator = "players_seq"
+	)
 	@Column(nullable = false, updatable = false)
-	private String playerid ;
+	private int playerid ;
 	
-	@Column(nullable = false)
+	@Column(nullable = false , length =200 , updatable = true , unique = true )
 	private String playerName;
 	
 	@ManyToOne
 	@JoinColumn(name = "team_id")
 	private Team team;
+	
+	@CreationTimestamp
+	private LocalDateTime createdOn;
+	
+	@UpdateTimestamp
+	private LocalDateTime updatedOn;
+	
+	@OneToOne
+	@JoinColumn(name = "playerid")
+	private PlayerStats playerStats;
 }

@@ -15,11 +15,17 @@ import com.livescore.match_service.model.Players;
 import com.livescore.match_service.model.Team;
 import com.livescore.match_service.repo.TeamRepo;
 
+import jakarta.transaction.Transactional;
+
 @Service
 public class TeamService {
 	
-	@Autowired
-	TeamRepo teamrepo;
+	
+	private final TeamRepo teamrepo;
+	
+	TeamService(TeamRepo teamrepo){
+		this.teamrepo = teamrepo;
+	}
 
 	
 	public TeamDTO getTeamDetails(String teamId) {
@@ -43,14 +49,13 @@ public class TeamService {
 		}
 	}
 
-
+	@Transactional
 	public TeamResponseDTO createTeam(TeamDTO request) {
 		List<Players> playersList = request.getPlayersList() == null
 				? new ArrayList<>()
 				: request.getPlayersList()
 				.stream()
 				.map(obj -> Players.builder()
-						.playerid(obj.getPlayerid())
 						.playerName(obj.getPlayerName())
 						.build()
 				)
