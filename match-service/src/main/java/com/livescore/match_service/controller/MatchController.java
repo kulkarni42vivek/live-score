@@ -31,7 +31,7 @@ public class MatchController {
 	}
 
 	
-	@GetMapping("/{matchId}")
+	@GetMapping("getMatchById/{matchId}")
 	public ResponseEntity<Match> getMatchById(@PathVariable String matchId) {
 
 		return ResponseEntity.ok(matchService.getMatchById(matchId));

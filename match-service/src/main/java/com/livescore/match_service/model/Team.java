@@ -3,7 +3,10 @@ package com.livescore.match_service.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.hibernate.annotations.UuidGenerator;
+
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
@@ -25,7 +28,11 @@ import lombok.Setter;
 @Builder
 public class Team {
 	@Id
+	@UuidGenerator
+	@Column(nullable = false, updatable = false)
 	private String id ;
+	
+	@Column(nullable = false , unique = true)
 	private String teamName;
 	
 	@OneToMany(mappedBy = "team", cascade = CascadeType.ALL)

@@ -9,6 +9,8 @@ import org.springframework.stereotype.Service;
 
 import com.livescore.match_service.dtos.PlayersDTO;
 import com.livescore.match_service.dtos.TeamDTO;
+import com.livescore.match_service.dtos.PlayerResponseDTO;
+import com.livescore.match_service.dtos.TeamResponseDTO;
 import com.livescore.match_service.model.Players;
 import com.livescore.match_service.model.Team;
 import com.livescore.match_service.repo.TeamRepo;
@@ -42,7 +44,7 @@ public class TeamService {
 	}
 
 
-	public Team createTeam(TeamDTO request) {
+	public TeamResponseDTO createTeam(TeamDTO request) {
 		List<Players> playersList = request.getPlayersList() == null
 				? new ArrayList<>()
 				: request.getPlayersList()
@@ -58,6 +60,12 @@ public class TeamService {
 			.players(new ArrayList<>(playersList))
 			.build();
 		playersList.forEach(player -> player.setTeam(team));
-		return this.teamrepo.save(team);
+		Team savedTeam = this.teamrepo.save(team);
+
+		List<PlayerResponseDTO> playerResponses = savedTeam.getPlayers().stream()
+				.map(player -> new PlayerResponseDTO(player.getPlayerid(), player.getPlayerName()))
+				.toList();
+
+		return new TeamResponseDTO(savedTeam.getId(), savedTeam.getTeamName(), playerResponses);
 	}
 }

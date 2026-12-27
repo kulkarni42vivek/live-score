@@ -10,8 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.livescore.match_service.dtos.TeamDTO;
-import com.livescore.match_service.model.Match;
-import com.livescore.match_service.model.Team;
+import com.livescore.match_service.dtos.TeamResponseDTO;
 import com.livescore.match_service.service.TeamService;
 
 import lombok.RequiredArgsConstructor;
@@ -23,14 +22,14 @@ public class TeamController {
 
 	private final TeamService teamService;
 
-	@PostMapping
-	public ResponseEntity<Team> createTeam(@RequestBody TeamDTO request) {
-		Team response = this.teamService.createTeam(request);
+	@PostMapping("createTeam")
+	public ResponseEntity<TeamResponseDTO> createTeam(@RequestBody TeamDTO request) {
+		TeamResponseDTO response = this.teamService.createTeam(request);
 		return ResponseEntity.status(HttpStatus.CREATED).body(response);
 	}
 
 	
-	@GetMapping("/{teamId}")
+	@GetMapping("getTeamDetails/{teamId}")
 	public ResponseEntity<TeamDTO> getTeamDetails(@PathVariable String teamId) {
 		return ResponseEntity.ok(this.teamService.getTeamDetails(teamId));
 	}

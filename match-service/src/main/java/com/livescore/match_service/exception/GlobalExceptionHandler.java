@@ -36,5 +36,19 @@ public class GlobalExceptionHandler {
 	        return ResponseEntity.status(HttpStatus.OK)
 	                .body(error);
 	}
+	
+	@ExceptionHandler(Exception.class)
+	public ResponseEntity<ApiResponse<ErrorModel>> excpetion(Exception ex) {
+		Map<String, String> errors = new HashMap<>();
+		ApiResponse<ErrorModel> error = ApiResponse.<ErrorModel>builder()
+				 .data(ErrorModel.builder().errorCode("MatchOperationException").errorMessage(ex.getMessage()).build())
+				 .errorCode("MATCH_EXCEPTION")
+				 .errorMessage(ex.getMessage())
+				 .build();
+				 
+
+	        return ResponseEntity.status(HttpStatus.OK)
+	                .body(error);
+	}
 
 }
